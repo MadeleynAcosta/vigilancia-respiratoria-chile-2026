@@ -10,14 +10,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./css/styles.css?v=20261230" />
+  <link rel="stylesheet" href="./css/styles.css?v=20261230b" />
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js" defer></script>
 
-  <script src="./js/data.js?v=20261230" defer></script>
-  <script src="./js/charts.js?v=20261230" defer></script>
-  <script src="./js/app.js?v=20261230" defer></script>
+  <script src="./js/data.js?v=20261230b" defer></script>
+  <script src="./js/charts.js?v=20261230b" defer></script>
+  <script src="./js/app.js?v=20261230b" defer></script>
 </head>
 <body>
   <!-- Barra superior minimalista -->
@@ -188,27 +188,53 @@
         <div class="card-head">
           <div>
             <h3 class="card-title">Comparación interanual: SE 50 de 2025 vs. SE 50 de 2026</h3>
-            <p class="card-subtitle">Tasa de crecimiento o disminución en la misma semana del año (Informes oficiales ISP)</p>
+            <p class="card-subtitle">Crecimiento o disminución en la misma semana del año (Informes oficiales ISP)</p>
           </div>
         </div>
 
-        <div class="table-wrap">
-          <table class="yoy-table" aria-label="Comparación interanual SE 50 2025 vs 2026">
-            <thead>
-              <tr>
-                <th>Indicador / Patógeno</th>
-                <th class="num">SE 50 (2025)</th>
-                <th class="num">SE 50 (2026)</th>
-                <th class="num">Variación</th>
-              </tr>
-            </thead>
-            <tbody id="yoy-table-body"></tbody>
-          </table>
+        <!-- 3 KPIs visuales de cambio global -->
+        <div class="yoy-kpi-strip" id="yoy-kpi-strip">
+          <div class="yoy-mini-card">
+            <span class="yoy-mini-label">Positividad global</span>
+            <div class="yoy-mini-vals mono">45,8% <span class="yoy-arrow">→</span> <strong>54,7%</strong></div>
+            <span class="yoy-badge mono yoy-up">↑ +8,9 pp</span>
+          </div>
+          <div class="yoy-mini-card">
+            <span class="yoy-mini-label">Virus confirmados</span>
+            <div class="yoy-mini-vals mono">1.513 <span class="yoy-arrow">→</span> <strong>2.537</strong></div>
+            <span class="yoy-badge mono yoy-up">↑ +67,7%</span>
+          </div>
+          <div class="yoy-mini-card">
+            <span class="yoy-mini-label">Exámenes analizados</span>
+            <div class="yoy-mini-vals mono">3.062 <span class="yoy-arrow">→</span> <strong>4.220</strong></div>
+            <span class="yoy-badge mono yoy-up">↑ +37,8%</span>
+          </div>
         </div>
 
-        <div class="micro-note">
-          Para conteos (casos y detecciones) se muestra la variación porcentual interanual; para la positividad se muestra la diferencia en puntos porcentuales (pp).
+        <!-- Gráfico divergente de crecimiento / disminución por virus -->
+        <div class="chart-wrap chart-wrap-md">
+          <canvas id="chart-yoy" aria-label="Variación porcentual interanual por virus entre SE 50 2025 y SE 50 2026"></canvas>
         </div>
+
+        <details class="yoy-details">
+          <summary class="yoy-summary">
+            <span>Ver tabla con cifras exactas (2025 vs. 2026)</span>
+            <span class="mono sources-toggle-hint">Desplegar ▾</span>
+          </summary>
+          <div class="table-wrap">
+            <table class="yoy-table" aria-label="Comparación interanual SE 50 2025 vs 2026">
+              <thead>
+                <tr>
+                  <th>Indicador / Patógeno</th>
+                  <th class="num">SE 50 (2025)</th>
+                  <th class="num">SE 50 (2026)</th>
+                  <th class="num">Variación</th>
+                </tr>
+              </thead>
+              <tbody id="yoy-table-body"></tbody>
+            </table>
+          </div>
+        </details>
       </div>
     </section>
 
