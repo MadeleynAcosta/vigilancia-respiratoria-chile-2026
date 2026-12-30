@@ -455,6 +455,7 @@
     window.VigilanciaCharts.renderAnnualChart(state.data, state.activeMilestoneSe, showMilestoneBanner);
     window.VigilanciaCharts.renderZoomChart(state.data, state.selectedViruses, state.zoomType);
     window.VigilanciaCharts.renderGapChart(state.data, state.gapSort);
+    window.VigilanciaCharts.renderYoyChart(state.data);
     window.VigilanciaCharts.renderVaccineChart(state.data);
     if (state.deisRows) {
       window.VigilanciaCharts.renderDeisChart(state.deisRows, state.data.isp_semanal);
