@@ -345,6 +345,87 @@ window.VigilanciaCharts = (function () {
   }
 
   /* ------------------------------------------------------------------------
+     ACTO 2B: Gráfico divergente interanual (SE 50 2025 vs 2026)
+     ------------------------------------------------------------------------ */
+  function renderYoyChart(data) {
+    destroyIfExists("yoy");
+    const canvas = document.getElementById("chart-yoy");
+    if (!canvas) return;
+    const d25 = data.isp_se50_2025;
+    const d26 = data.isp_semanal.find(w => w.se === 50);
+    if (!d25 || !d26) return;
+    const t = getThemeTokens();
+
+    const viruses = Object.keys(d25.virus).map(v => {
+      const n25 = d25.virus[v]?.n ?? 0;
+      const n26 = d26.virus[v]?.n ?? 0;
+      const pct = n25 > 0 ? Number((((n26 - n25) / n25) * 100).toFixed(1)) : 0;
+      return { virus: v, n25, n26, pct };
+    }).sort((a, b) => b.pct - a.pct);
+
+    instances.yoy = new Chart(canvas, {
+      type: "bar",
+      data: {
+        labels: viruses.map(r => r.virus),
+        datasets: [
+          {
+            label: "Variación interanual (%)",
+            data: viruses.map(r => r.pct),
+            backgroundColor: viruses.map(r => (r.pct >= 0 ? "rgba(220, 38, 38, 0.85)" : "rgba(13, 148, 136, 0.85)")),
+            borderRadius: 5,
+            barThickness: 20
+          }
+        ]
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: { padding: { left: 6, right: 16 } },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: t.tooltipBg,
+            padding: 12,
+            callbacks: {
+              label: ctx => {
+                const r = viruses[ctx.dataIndex];
+                const sign = r.pct >= 0 ? "+" : "";
+                return `${sign}${r.pct.toFixed(1).replace(".", ",")}% (${formatNumber(r.n25)} en 2025 → ${formatNumber(r.n26)} en 2026)`;
+              }
+            }
+          },
+          annotation: {
+            annotations: {
+              zeroLine: {
+                type: "line",
+                xMin: 0,
+                xMax: 0,
+                borderColor: t.text,
+                borderWidth: 1.4
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { color: t.grid },
+            ticks: {
+              color: t.muted,
+              font: { family: "JetBrains Mono", size: 11 },
+              callback: v => `${v > 0 ? "+" : ""}${v}%`
+            }
+          },
+          y: {
+            grid: { display: false },
+            ticks: { color: t.text, font: { family: "Inter", size: 12, weight: "600" } }
+          }
+        }
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      ACTO 3: Cobertura Vacunal Minsal (Agosto 2026) vs Meta 85%
      ------------------------------------------------------------------------ */
   function renderVaccineChart(data) {
@@ -544,6 +625,7 @@ window.VigilanciaCharts = (function () {
     renderAnnualChart,
     renderZoomChart,
     renderGapChart,
+    renderYoyChart,
     renderVaccineChart,
     renderDeisChart
   };
