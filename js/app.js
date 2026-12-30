@@ -65,6 +65,7 @@
       if (json && Array.isArray(json.isp_semanal) && json.isp_semanal.length > 0) {
         state.data = json;
         renderAllCharts();
+        renderYoyTable();
         renderWeeklySources();
       }
     } catch {
@@ -370,6 +371,72 @@
   }
 
   /* ------------------------------------------------------------------------
+     Tabla Comparativa Interanual: SE 50 (2025 vs 2026)
+     ------------------------------------------------------------------------ */
+  function renderYoyTable() {
+    const tbody = document.getElementById("yoy-table-body");
+    if (!tbody) return;
+    const d25 = state.data.isp_se50_2025;
+    const d26 = state.data.isp_semanal.find(w => w.se === 50);
+    if (!d25 || !d26) return;
+
+    const fmtInt = n => Number(n).toLocaleString("es-CL");
+    const fmtPct = n => `${Number(n).toFixed(1).replace(".", ",")}%`;
+    const fmtGrowth = (v25, v26) => {
+      const pct = ((v26 - v25) / v25) * 100;
+      const cls = pct >= 0 ? "yoy-up" : "yoy-down";
+      const arrow = pct >= 0 ? "↑ +" : "↓ ";
+      return `<span class="yoy-badge mono ${cls}">${arrow}${pct.toFixed(1).replace(".", ",")}%</span>`;
+    };
+    const fmtPp = (v25, v26) => {
+      const diff = v26 - v25;
+      const cls = diff >= 0 ? "yoy-up" : "yoy-down";
+      const arrow = diff >= 0 ? "↑ +" : "↓ ";
+      return `<span class="yoy-badge mono ${cls}">${arrow}${diff.toFixed(1).replace(".", ",")} pp</span>`;
+    };
+
+    const globalRows = [
+      { label: "Exámenes analizados", v25: fmtInt(d25.casos_analizados), v26: fmtInt(d26.casos_analizados), badge: fmtGrowth(d25.casos_analizados, d26.casos_analizados) },
+      { label: "Positividad global", v25: fmtPct(d25.positividad_pct), v26: fmtPct(d26.positividad_pct), badge: fmtPp(d25.positividad_pct, d26.positividad_pct) },
+      { label: "Virus confirmados (total)", v25: fmtInt(d25.virus_confirmados), v26: fmtInt(d26.virus_confirmados), badge: fmtGrowth(d25.virus_confirmados, d26.virus_confirmados) }
+    ];
+
+    const virusOrder = ["Influenza A", "SARS-CoV-2", "Parainfluenza", "Rinovirus", "Adenovirus", "VRS", "Metapneumovirus", "OVR", "Influenza B"];
+    const virusRows = virusOrder.map(v => {
+      const n25 = d25.virus[v]?.n ?? 0;
+      const n26 = d26.virus[v]?.n ?? 0;
+      const color = window.PATHOGEN_COLORS[v] || "#94A3B8";
+      return {
+        label: `<span class="yoy-name"><span class="yoy-dot" style="background:${color}"></span>${v}</span>`,
+        v25: fmtInt(n25),
+        v26: fmtInt(n26),
+        badge: fmtGrowth(n25, n26)
+      };
+    });
+
+    tbody.innerHTML = `
+      <tr class="yoy-group-row"><td colspan="4">Resumen semanal global</td></tr>
+      ${globalRows.map(r => `
+        <tr>
+          <td><span class="yoy-name">${r.label}</span></td>
+          <td class="num mono">${r.v25}</td>
+          <td class="num mono"><strong>${r.v26}</strong></td>
+          <td class="num">${r.badge}</td>
+        </tr>
+      `).join("")}
+      <tr class="yoy-group-row"><td colspan="4">Detecciones confirmadas por virus</td></tr>
+      ${virusRows.map(r => `
+        <tr>
+          <td>${r.label}</td>
+          <td class="num mono">${r.v25}</td>
+          <td class="num mono"><strong>${r.v26}</strong></td>
+          <td class="num">${r.badge}</td>
+        </tr>
+      `).join("")}
+    `;
+  }
+
+  /* ------------------------------------------------------------------------
      Fuentes semanales ISP
      ------------------------------------------------------------------------ */
   function renderWeeklySources() {
@@ -401,6 +468,7 @@
     initGapControls();
     initClinicalControls();
     initDeisUploader();
+    renderYoyTable();
     renderWeeklySources();
     renderAllCharts();
     syncJsonIfAvailable();
