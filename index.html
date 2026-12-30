@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vigilancia Respiratoria Chile 2026 — ISP · Minsal · OPS</title>
+  <meta name="description" content="Investigación visual sobre la vigilancia epidemiológica respiratoria de Chile 2026 basada en datos oficiales del ISP, Minsal/DEIS y OPS." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/styles.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js" defer></script>
+
+  <script src="./js/data.js" defer></script>
+  <script src="./js/charts.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</head>
+<body>
+  <!-- Barra superior minimalista -->
+  <header class="top-nav" role="banner">
+    <div class="nav-inner">
+      <a href="#top" class="brand" aria-label="Inicio Vigilancia Respiratoria Chile 2026">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">Vigilancia Chile <span class="mono">2026</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Capítulos del informe">
+        <a href="#acto-1">El rebrote</a>
+        <a href="#acto-2">Lo atípico</a>
+        <a href="#acto-3">El riesgo</a>
+        <a href="#acto-4">Guía clínica</a>
+        <a href="#fuentes">Fuentes</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="cut-badge mono" title="Último corte oficial ISP">SE 50 · Dic 2026</span>
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Cambiar modo claro/oscuro">
+          <span class="theme-icon" aria-hidden="true">◐</span>
+          <span class="theme-label">Claro</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="page-container">
+    <!-- PORTADA: EL PUNTO Y OBJETIVO -->
+    <section class="hero-header">
+      <div class="hero-kicker mono">INFORME EPIDEMIOLÓGICO · ISP · MINSAL · OPS</div>
+      <h1 class="hero-title">Diciembre no trajo tregua: la influenza volvió a niveles de invierno en adultos mayores</h1>
+      <p class="hero-subtitle">
+        A mediados de diciembre de 2026, Chile registró una positividad viral casi idéntica al peak invernal. Esta investigación cruza los reportes oficiales para responder <strong>qué está circulando hoy</strong>, <strong>por qué golpea a mayores de 65 años</strong> y <strong>cómo distinguir cada cuadro</strong>.
+      </p>
+
+      <!-- 4 KPIs esenciales -->
+      <div class="kpi-grid" role="region" aria-label="Indicadores clave SE 50">
+        <article class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Virus detectados (13–19 dic)</span>
+            <button type="button" class="info-tip" aria-label="Nota sobre co-detecciones" data-tooltip="2.537 virus confirmados en 2.308 pacientes positivos (de 4.220 exámenes), porque una misma persona puede presentar 2 o más virus a la vez.">i</button>
+          </div>
+          <div class="kpi-value mono">2.537</div>
+          <div class="kpi-meta">Hallados entre <strong class="mono">4.220</strong> exámenes del ISP en una semana (incluye co-detecciones).</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Exámenes positivos</span>
+          </div>
+          <div class="kpi-value mono">54,7%</div>
+          <div class="kpi-meta">Más de la mitad dio positivo: casi igual que el peak del invierno (<strong class="mono">56,1%</strong> en agosto).</div>
+        </article>
+
+        <article class="kpi-card kpi-accent-flu">
+          <div class="kpi-header">
+            <span class="kpi-label">Virus más frecuente hoy</span>
+          </div>
+          <div class="kpi-value mono" style="color: var(--c-influenza-a);">36,0%</div>
+          <div class="kpi-meta"><strong>Influenza A</strong> (<span class="mono">913</span> casos): 1 de cada 3 virus detectados. Golpea sobre todo a <strong>65+ años</strong>.</div>
+        </article>
+
+        <article class="kpi-card kpi-accent-sars">
+          <div class="kpi-header">
+            <span class="kpi-label">Virus que más rápido crece</span>
+          </div>
+          <div class="kpi-value mono" style="color: var(--c-sars);">21,6%</div>
+          <div class="kpi-meta"><strong>SARS-CoV-2</strong> (<span class="mono">547</span> casos): subió de <span class="mono">7,2%</span> a <span class="mono">21,6%</span> en 3 semanas y pasó al 2° lugar.</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CAPÍTULO 1: QUÉ ESTÁ PASANDO -->
+    <section id="acto-1" class="act-section">
+      <div class="section-head">
+        <span class="act-eyebrow mono">01 · EL REBROTE</span>
+        <h2 class="section-title">La positividad volvió a niveles de invierno en pleno diciembre</h2>
+        <p class="section-desc">
+          Tras el peak invernal de agosto (56,1%), la circulación viral no cedió. Cada punto muestra una semana con informe oficial verificado, sin interpolaciones.
+        </p>
+      </div>
+
+      <div class="card chart-card">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">Evolución anual 2026 (SE 03 – SE 50)</h3>
+            <p class="card-subtitle">Positividad (%) y volumen de virus confirmados</p>
+          </div>
+          <div class="milestone-pills" id="milestone-pills" aria-label="Hitos clave">
+            <button type="button" class="pill-btn active" data-se="all">Todo 2026</button>
+            <button type="button" class="pill-btn" data-se="12">Marzo · Clases</button>
+            <button type="button" class="pill-btn" data-se="24">Junio · Peak DEIS</button>
+            <button type="button" class="pill-btn" data-se="33">Agosto · Peak VRS</button>
+            <button type="button" class="pill-btn" data-se="50">Dic · Rebrote</button>
+          </div>
+        </div>
+
+        <div class="chart-wrap chart-wrap-lg">
+          <canvas id="chart-annual" aria-label="Serie anual de positividad y virus confirmados"></canvas>
+        </div>
+
+        <div id="milestone-detail" class="milestone-banner" role="status" aria-live="polite">
+          <span class="milestone-badge mono">DETALLE</span>
+          <span id="milestone-text">Selecciona un hito o haz clic en una barra para ver el contexto oficial y el enlace al informe ISP.</span>
+        </div>
+      </div>
+
+      <div class="card chart-card">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">En tres semanas, Influenza A tomó el liderazgo y SARS-CoV-2 se triplicó</h3>
+            <p class="card-subtitle">Zoom SE 47 → SE 50 (% semanal por patógeno)</p>
+          </div>
+          <div class="segmented-control" role="group" aria-label="Tipo de gráfico">
+            <button type="button" class="seg-btn active" data-zoom-type="line">Líneas</button>
+            <button type="button" class="seg-btn" data-zoom-type="bar">Barras</button>
+          </div>
+        </div>
+
+        <div id="virus-toggles" class="virus-toggles" role="group" aria-label="Filtrar virus"></div>
+
+        <div class="chart-wrap chart-wrap-md">
+          <canvas id="chart-zoom" aria-label="Evolución de virus entre SE 47 y SE 50"></canvas>
+        </div>
+
+        <div class="micro-note">
+          En SE 48 el informe ISP no desglosa Metapneumovirus por separado (se mantiene vacío sin interpolar).
+        </div>
+      </div>
+    </section>
+
+    <!-- CAPÍTULO 2: POR QUÉ ES ATÍPICO -->
+    <section id="acto-2" class="act-section">
+      <div class="section-head">
+        <span class="act-eyebrow mono">02 · LO ATÍPICO</span>
+        <h2 class="section-title">Influenza A y SARS-CoV-2 pesan hoy hasta 4 veces más que su promedio anual</h2>
+        <p class="section-desc">
+          Al comparar la última semana (SE 50) contra todo el año, se ve con claridad qué virus impulsan el rebrote y cuáles ya se retiraron.
+        </p>
+      </div>
+
+      <div class="card chart-card">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">SE 50 vs. Acumulado anual (SE 01–50)</h3>
+            <p class="card-subtitle">Porcentaje sobre virus confirmados</p>
+          </div>
+          <div class="segmented-control" role="group" aria-label="Ordenar por">
+            <button type="button" class="seg-btn active" data-gap-sort="gap">Mayor brecha</button>
+            <button type="button" class="seg-btn" data-gap-sort="se50">SE 50</button>
+            <button type="button" class="seg-btn" data-gap-sort="accum">Anual</button>
+          </div>
+        </div>
+
+        <div class="chart-wrap chart-wrap-md">
+          <canvas id="chart-gap" aria-label="Comparación SE 50 versus acumulado anual"></canvas>
+        </div>
+
+        <div class="takeaway-line">
+          <strong>En simple:</strong> <span class="mono" style="color: var(--c-influenza-a);">Influenza A (+19,6 pp)</span> y <span class="mono" style="color: var(--c-sars);">SARS-CoV-2 (+16,4 pp)</span> dominan el cierre del año, mientras <span class="mono" style="color: var(--c-vrs);">VRS (−10,1 pp)</span> e Influenza B ya están en mínimos.
+        </div>
+      </div>
+    </section>
+
+    <!-- CAPÍTULO 3: A QUIÉN GOLPEA Y POR QUÉ -->
+    <section id="acto-3" class="act-section">
+      <div class="section-head">
+        <span class="act-eyebrow mono">03 · EL RIESGO</span>
+        <h2 class="section-title">La protección funcionó en lactantes, pero dejó una brecha en mayores de 60</h2>
+        <p class="section-desc">
+          Mientras Nirsevimab protegió al 97,4% de los bebés contra VRS, la vacunación de Influenza en adultos mayores quedó en 62,2% — justo el grupo donde hoy se concentra el rebrote.
+        </p>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="card chart-card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">Cobertura 2026 vs. Meta Minsal (85%)</h3>
+              <p class="card-subtitle">Corte agosto 2026 (~8,2M dosis Influenza)</p>
+            </div>
+          </div>
+          <div class="chart-wrap chart-wrap-sm">
+            <canvas id="chart-vaccine" aria-label="Cobertura vacunal 2026"></canvas>
+          </div>
+        </div>
+
+        <div class="stack-col">
+          <article class="card impact-card">
+            <div class="impact-kicker mono">IMPACTO CENTINELA MINSAL</div>
+            <div class="impact-metrics">
+              <div class="impact-stat">
+                <div class="stat-num mono danger-text">70%</div>
+                <div class="stat-desc">de fallecidos por influenza <strong>no estaban vacunados</strong></div>
+              </div>
+              <div class="impact-stat">
+                <div class="stat-num mono warn-text">53%</div>
+                <div class="stat-desc">de hospitalizados <strong>sin vacuna</strong></div>
+              </div>
+            </div>
+            <p class="impact-note">
+              En SE 48–50, los <strong>mayores de 65 años</strong> concentran la mayor frecuencia de Influenza A y el <strong class="mono">30,6%</strong> de todas las muestras analizadas.
+            </p>
+          </article>
+
+          <article class="card eno-card">
+            <div class="eno-header">
+              <span class="eno-badge mono">VIGILANCIA APARTE · ENO</span>
+              <span class="eno-tag">No sumable a virus ISP</span>
+            </div>
+            <h3 class="card-title">Coqueluche (<em>Bordetella pertussis</em>)</h3>
+            <div class="eno-grid">
+              <div class="eno-stat">
+                <span class="eno-label">2025</span>
+                <span class="eno-val mono">3.387</span>
+                <span class="eno-sub">6 defunciones</span>
+              </div>
+              <div class="eno-stat">
+                <span class="eno-label">2026 (SE 1–10)</span>
+                <span class="eno-val mono">1.063</span>
+                <span class="eno-sub">1 defunción</span>
+              </div>
+              <div class="eno-stat">
+                <span class="eno-label">Tasa &lt;1 año</span>
+                <span class="eno-val mono danger-text">69,8</span>
+                <span class="eno-sub">por 100 mil</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAPÍTULO 4: PARA QUÉ SIRVE / GUÍA CLÍNICA -->
+    <section id="acto-4" class="act-section">
+      <div class="section-head">
+        <span class="act-eyebrow mono">04 · GUÍA PRÁCTICA</span>
+        <h2 class="section-title">Síntomas parecidos, riesgos distintos: cómo diferenciarlos</h2>
+        <p class="section-desc">
+          Filtra por síntoma para identificar los 7 cuadros relevantes de 2026 y sus señales de alerta.
+        </p>
+      </div>
+
+      <div class="clinical-controls card">
+        <div class="filter-pills" id="clinical-filters" role="group" aria-label="Filtros por síntoma">
+          <button type="button" class="pill-btn active" data-filter="all">Todos (7)</button>
+          <button type="button" class="pill-btn" data-filter="fiebre">Fiebre alta brusca</button>
+          <button type="button" class="pill-btn" data-filter="laringitis">Tos perruna</button>
+          <button type="button" class="pill-btn" data-filter="lactantes">Lactantes / sibilancias</button>
+          <button type="button" class="pill-btn" data-filter="persistente">Tos ≥2 semanas</button>
+          <button type="button" class="pill-btn" data-filter="bacteriana">Bacterianas</button>
+        </div>
+        <div class="search-wrap">
+          <input type="search" id="clinical-search" class="search-input" placeholder="Buscar síntoma o virus..." aria-label="Buscar en guía clínica" />
+        </div>
+      </div>
+
+      <div id="clinical-grid" class="clinical-grid" role="region" aria-live="polite"></div>
+
+      <div class="disclaimer-box" role="note">
+        <strong>Nota clínica:</strong> Guía orientativa basada en vigilancia Minsal/ISP. Ante superposición de síntomas y co-detecciones, la confirmación requiere test y evaluación médica.
+      </div>
+    </section>
+
+    <!-- CIERRE: 3 IDEAS PARA RECORDAR -->
+    <section class="act-section closing-section">
+      <div class="card closing-card">
+        <span class="act-eyebrow mono">EN RESUMEN · QUÉ RECORDAR</span>
+        <h2 class="closing-title">Tres claves que deja la vigilancia respiratoria 2026</h2>
+        <ol class="takeaway-list">
+          <li><strong>El invierno se extendió:</strong> diciembre cerró con <span class="mono">54,7%</span> de positividad, liderado por Influenza A (<span class="mono">36,0%</span>) y un repunte acelerado de SARS-CoV-2 (<span class="mono">21,6%</span>).</li>
+          <li><strong>La prevención marca la diferencia:</strong> Nirsevimab (<span class="mono">97,4%</span>) contuvo el VRS en lactantes, mientras el rezago de vacuna en mayores de 60 (<span class="mono">62,2%</span>) dejó expuesto al grupo de mayor riesgo.</li>
+          <li><strong>No todo es viral:</strong> Coqueluche y <em>Mycoplasma pneumoniae</em> mantienen vigilancia activa y requieren sospecha clínica distinta ante tos prolongada.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FUENTES OFICIALES (COMPACTO) -->
+    <section id="fuentes" class="act-section sources-section">
+      <details class="card sources-details">
+        <summary class="sources-summary">
+          <span>Fuentes oficiales verificadas (ISP · Minsal / DEIS · OPS)</span>
+          <span class="mono sources-toggle-hint">Ver enlaces ▾</span>
+        </summary>
+        <div class="sources-grid">
+          <div>
+            <h3 class="sources-sub">Instituciones y alertas</h3>
+            <ul class="source-list">
+              <li><a href="https://www.ispch.gob.cl/virusrespiratorios/" target="_blank" rel="noopener noreferrer">Portal ISP — Virus Respiratorios</a></li>
+              <li><a href="https://www.ispch.gob.cl/alerta/influenza-ah3n2-subclado-k-2025-2026-revision-narrativa-de-la-literatura-internacional-para-apoyo-a-la-toma-de-decisiones-en-chile/" target="_blank" rel="noopener noreferrer">Alerta ISP — Influenza A(H3N2) subclado K</a></li>
+              <li><a href="https://deis.minsal.cl/#datosabiertos" target="_blank" rel="noopener noreferrer">Datos Abiertos DEIS — Minsal</a></li>
+              <li><a href="https://www.senado.cl/site/presupuesto/2026/cumplimiento/Glosas%202026/16%20Salud/1610_22284_16092026_subred.pdf" target="_blank" rel="noopener noreferrer">Informe Glosa 11 2026 (DEIS / Redes)</a></li>
+              <li><a href="https://epi.minsal.cl/coqueluche-situacion-epidemiologica/" target="_blank" rel="noopener noreferrer">Minsal — Situación Coqueluche (ENO)</a></li>
+              <li><a href="https://www.paho.org/sites/default/files/2026/03/25032026actualizacion-epi-tosferinaesfinal.pdf" target="_blank" rel="noopener noreferrer">OPS — Actualización Tos Ferina (mar 2026)</a></li>
+              <li><a href="https://www.ispch.cl/noticia/delegacion-de-la-division-de-enfermedades-bacterianas-de-cdc-trabaja-junto-a-expertos-del-instituto-de-salud-publica/" target="_blank" rel="noopener noreferrer">ISP–CDC — Vigilancia Mycoplasma (ago 2026)</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="sources-sub">Informes semanales ISP 2026</h3>
+            <ul class="source-list source-list-compact" id="weekly-sources-list"></ul>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Vigilancia Respiratoria Chile 2026 · Datos oficiales ISP · Minsal · OPS</span>
+      <span class="mono">Corte: SE 50 (13–19 dic 2026)</span>
+    </div>
+  </footer>
+</body>
+</html>
