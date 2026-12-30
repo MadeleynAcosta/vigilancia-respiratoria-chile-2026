@@ -151,6 +151,26 @@ window.VIGILANCIA_DATA = {
     "SARS-CoV-2": 5.2,
     "OVR": 2.3
   },
+  isp_se50_2025: {
+    etiqueta: "SE 50 (2025)",
+    casos_analizados: 3062,
+    casos_positivos: 1402,
+    positividad_pct: 45.8,
+    virus_confirmados: 1513,
+    grupo_etario_clave: "65 y más años (24,4%)",
+    virus: {
+      "Rinovirus": { n: 507, pct: 33.5 },
+      "Influenza A": { n: 375, pct: 24.8 },
+      "SARS-CoV-2": { n: 253, pct: 16.7 },
+      "Parainfluenza": { n: 130, pct: 8.6 },
+      "Adenovirus": { n: 93, pct: 6.1 },
+      "Metapneumovirus": { n: 78, pct: 5.2 },
+      "OVR": { n: 40, pct: 2.6 },
+      "Influenza B": { n: 25, pct: 1.6 },
+      "VRS": { n: 12, pct: 0.8 }
+    },
+    fuente: "Informe de Circulación de Virus Respiratorios ISP — SE 50 2025"
+  },
   deis_resumen_semestre1: {
     ventana: "SE 01 - SE 26 (2026)",
     total_urgencias_respiratorias: 2329543,
