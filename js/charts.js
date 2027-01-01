@@ -39,15 +39,17 @@ window.VigilanciaCharts = (function () {
   /* ------------------------------------------------------------------------
      ACTO 1A: Serie Anual Combinada (SE 03 – SE 50)
      ------------------------------------------------------------------------ */
-  function renderAnnualChart(data, activeSe, onSelectWeek) {
+  function renderAnnualChart(data, activeSe, onSelectWeek, maxSe) {
     destroyIfExists("annual");
     const canvas = document.getElementById("chart-annual");
     if (!canvas) return;
     const t = getThemeTokens();
     const weeks = data.isp_semanal;
     const labels = weeks.map(w => `SE ${String(w.se).padStart(2, "0")}`);
+    const limit = maxSe ? Number(maxSe) : Infinity;
 
     const barColors = weeks.map(w => {
+      if (w.se > limit) return "transparent";
       if (activeSe !== "all" && Number(activeSe) === w.se) return t.barHighlight;
       if (w.se >= 47) return t.isDark ? "rgba(220, 38, 38, 0.38)" : "rgba(220, 38, 38, 0.24)";
       return t.barBg;
@@ -60,7 +62,7 @@ window.VigilanciaCharts = (function () {
           {
             type: "bar",
             label: "Virus confirmados (n)",
-            data: weeks.map(w => w.virus_confirmados),
+            data: weeks.map(w => (w.se <= limit ? w.virus_confirmados : null)),
             backgroundColor: barColors,
             borderRadius: 5,
             yAxisID: "yCount",
@@ -69,11 +71,14 @@ window.VigilanciaCharts = (function () {
           {
             type: "line",
             label: "Positividad global (%)",
-            data: weeks.map(w => w.positividad_pct),
+            data: weeks.map(w => (w.se <= limit ? w.positividad_pct : null)),
             borderColor: "#DC2626",
             backgroundColor: "#DC2626",
             borderWidth: 2.8,
-            pointRadius: weeks.map(w => (activeSe !== "all" && Number(activeSe) === w.se ? 7 : 4.5)),
+            pointRadius: weeks.map(w => {
+              if (w.se > limit) return 0;
+              return activeSe !== "all" && Number(activeSe) === w.se ? 7 : 4.5;
+            }),
             pointHoverRadius: 7,
             tension: 0.25,
             yAxisID: "yPct",
@@ -428,7 +433,7 @@ window.VigilanciaCharts = (function () {
   /* ------------------------------------------------------------------------
      ACTO 3: Cobertura Vacunal Minsal (Agosto 2026) vs Meta 85%
      ------------------------------------------------------------------------ */
-  function renderVaccineChart(data) {
+  function renderVaccineChart(data, focusGroup) {
     destroyIfExists("vaccine");
     const canvas = document.getElementById("chart-vaccine");
     if (!canvas) return;
@@ -447,7 +452,13 @@ window.VigilanciaCharts = (function () {
       v.influenza_ninos_6m_5a_pct,
       v.influenza_mayores_60_pct
     ];
-    const colors = ["#2563EB", "#475569", "#D97706", "#DC2626"];
+    const baseColors = ["#2563EB", "#475569", "#D97706", "#DC2626"];
+    const dimColor = t.isDark ? "rgba(148, 163, 184, 0.2)" : "rgba(148, 163, 184, 0.28)";
+    const colors = baseColors.map((c, idx) => {
+      if (focusGroup === "nirsevimab" && idx !== 0) return dimColor;
+      if (focusGroup === "mayores" && idx !== 3) return dimColor;
+      return c;
+    });
 
     instances.vaccine = new Chart(canvas, {
       type: "bar",

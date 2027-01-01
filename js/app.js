@@ -17,10 +17,12 @@
 
   const state = {
     data: window.VIGILANCIA_DATA,
-    activeMilestoneSe: "all",
+    activeMilestoneSe: "12",
+    annualMaxSe: 12,
     zoomType: "line",
-    selectedViruses: ["Influenza A", "SARS-CoV-2", "Rinovirus", "Parainfluenza"],
+    selectedViruses: ["Rinovirus", "Parainfluenza"],
     gapSort: "gap",
+    vaccineFocus: "nirsevimab",
     clinicalFilter: "all",
     clinicalQuery: "",
     deisRows: null,
@@ -92,8 +94,9 @@
       if (!btn) return;
       const se = btn.getAttribute("data-se");
       state.activeMilestoneSe = se;
+      state.annualMaxSe = null;
       container.querySelectorAll(".pill-btn").forEach(b => b.classList.toggle("active", b === btn));
-      window.VigilanciaCharts.renderAnnualChart(state.data, state.activeMilestoneSe, showMilestoneBanner);
+      window.VigilanciaCharts.renderAnnualChart(state.data, state.activeMilestoneSe, showMilestoneBanner, null);
 
       if (se !== "all") {
         const w = state.data.isp_semanal.find(item => item.se === Number(se));
@@ -451,12 +454,133 @@
     `).join("");
   }
 
+  /* ------------------------------------------------------------------------
+     Scrollytelling: revela y actualiza gráficos a medida que baja la página
+     ------------------------------------------------------------------------ */
+  function activateScrollyStep(stepEl) {
+    const section = stepEl.closest(".scrolly-section");
+    if (!section) return;
+    const type = section.getAttribute("data-scrolly");
+
+    section.querySelectorAll(".scrolly-step").forEach(el => {
+      el.classList.toggle("is-active", el === stepEl);
+    });
+
+    if (type === "annual") {
+      const se = stepEl.getAttribute("data-se") || "all";
+      const maxSe = stepEl.getAttribute("data-max-se");
+      state.activeMilestoneSe = se;
+      state.annualMaxSe = maxSe ? Number(maxSe) : null;
+
+      const pills = document.getElementById("milestone-pills");
+      if (pills) {
+        pills.querySelectorAll(".pill-btn").forEach(b => {
+          b.classList.toggle("active", b.getAttribute("data-se") === se);
+        });
+      }
+
+      window.VigilanciaCharts.renderAnnualChart(
+        state.data,
+        state.activeMilestoneSe,
+        showMilestoneBanner,
+        state.annualMaxSe
+      );
+      if (se !== "all") {
+        const w = state.data.isp_semanal.find(item => item.se === Number(se));
+        if (w) showMilestoneBanner(w);
+      }
+    } else if (type === "zoom") {
+      const list = (stepEl.getAttribute("data-viruses") || "")
+        .split(",")
+        .map(s => s.trim())
+        .filter(Boolean);
+      if (list.length > 0) {
+        state.selectedViruses = list;
+        const wrap = document.getElementById("virus-toggles");
+        if (wrap) {
+          wrap.querySelectorAll(".virus-pill").forEach(btn => {
+            const v = btn.getAttribute("data-virus");
+            const active = state.selectedViruses.includes(v);
+            btn.classList.toggle("inactive", !active);
+            btn.setAttribute("aria-pressed", String(active));
+          });
+        }
+        window.VigilanciaCharts.renderZoomChart(state.data, state.selectedViruses, state.zoomType);
+      }
+    } else if (type === "gap") {
+      const sort = stepEl.getAttribute("data-gap-sort") || "gap";
+      state.gapSort = sort;
+      document.querySelectorAll("[data-gap-sort].seg-btn").forEach(b => {
+        b.classList.toggle("active", b.getAttribute("data-gap-sort") === sort);
+      });
+      window.VigilanciaCharts.renderGapChart(state.data, state.gapSort);
+    } else if (type === "vaccine") {
+      const focus = stepEl.getAttribute("data-vac-focus") || "all";
+      state.vaccineFocus = focus;
+      window.VigilanciaCharts.renderVaccineChart(state.data, state.vaccineFocus);
+    }
+  }
+
+  function initScrollytelling() {
+    const steps = document.querySelectorAll(".scrolly-step");
+    if (!steps.length) return;
+
+    // Permitir clic directo en cualquier tarjeta narrativa
+    steps.forEach(step => {
+      step.addEventListener("click", () => activateScrollyStep(step));
+    });
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              activateScrollyStep(entry.target);
+            }
+          });
+        },
+        {
+          root: null,
+          rootMargin: "-35% 0px -45% 0px",
+          threshold: 0.05
+        }
+      );
+      steps.forEach(step => observer.observe(step));
+    }
+  }
+
+  function initScrollReveal() {
+    const els = document.querySelectorAll(".reveal-on-scroll");
+    if (!els.length) return;
+    if (!("IntersectionObserver" in window)) {
+      els.forEach(el => el.classList.add("is-visible"));
+      return;
+    }
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    els.forEach(el => observer.observe(el));
+  }
+
   function renderAllCharts() {
-    window.VigilanciaCharts.renderAnnualChart(state.data, state.activeMilestoneSe, showMilestoneBanner);
+    window.VigilanciaCharts.renderAnnualChart(
+      state.data,
+      state.activeMilestoneSe,
+      showMilestoneBanner,
+      state.annualMaxSe
+    );
     window.VigilanciaCharts.renderZoomChart(state.data, state.selectedViruses, state.zoomType);
     window.VigilanciaCharts.renderGapChart(state.data, state.gapSort);
     window.VigilanciaCharts.renderYoyChart(state.data);
-    window.VigilanciaCharts.renderVaccineChart(state.data);
+    window.VigilanciaCharts.renderVaccineChart(state.data, state.vaccineFocus);
     if (state.deisRows) {
       window.VigilanciaCharts.renderDeisChart(state.deisRows, state.data.isp_semanal);
     }
@@ -472,6 +596,8 @@
     renderYoyTable();
     renderWeeklySources();
     renderAllCharts();
+    initScrollytelling();
+    initScrollReveal();
     syncJsonIfAvailable();
   });
 })();

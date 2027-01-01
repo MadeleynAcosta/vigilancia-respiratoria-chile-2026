@@ -88,7 +88,7 @@ body {
   background: var(--bg);
   color: var(--text);
   line-height: 1.55;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -1254,3 +1254,173 @@ a:hover {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   Scrollytelling editorial (columna narrativa + gráfico sticky a la derecha)
+   ========================================================================== */
+.scrolly-section {
+  display: grid;
+  grid-template-columns: minmax(280px, 370px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  margin-bottom: 48px;
+}
+
+.scrolly-narrative {
+  display: flex;
+  flex-direction: column;
+  gap: 42vh;
+  padding: 12vh 0 30vh;
+}
+
+.scrolly-step {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-sm);
+  opacity: 0.42;
+  transform: translateY(10px);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.scrolly-step:hover {
+  opacity: 0.78;
+}
+
+.scrolly-step.is-active {
+  opacity: 1;
+  transform: translateY(0);
+  border-left-color: var(--c-influenza-a);
+  box-shadow: var(--shadow-md);
+}
+
+.step-kicker {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.scrolly-step.is-active .step-kicker {
+  color: var(--c-influenza-a);
+}
+
+.step-title {
+  margin: 0 0 10px;
+  font-size: 1.08rem;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.step-body {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+/* Etiquetas de datos resaltados en línea (estilo editorial) */
+.data-hl {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+
+.hl-danger {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  border: 1px solid var(--danger-border);
+}
+
+.hl-sars {
+  background: var(--info-bg);
+  color: var(--info-text);
+  border: 1px solid var(--info-border);
+}
+
+.hl-warn {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+  border: 1px solid var(--warn-border);
+}
+
+.hl-vrs {
+  background: rgba(37, 99, 235, 0.14);
+  color: #60A5FA;
+  border: 1px solid rgba(37, 99, 235, 0.35);
+}
+
+[data-theme="light"] .hl-vrs {
+  background: #EFF6FF;
+  color: #1D4ED8;
+  border-color: #BFDBFE;
+}
+
+.hl-neutral {
+  background: var(--surface-subtle);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+}
+
+.scrolly-graphic {
+  position: sticky;
+  top: 78px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.scrolly-card {
+  margin-bottom: 0;
+}
+
+.scrolly-subcards {
+  margin-top: 0;
+}
+
+/* Animación de aparición al bajar */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 980px) {
+  .scrolly-section {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .scrolly-graphic {
+    order: -1;
+    position: sticky;
+    top: 64px;
+    z-index: 10;
+  }
+  .scrolly-narrative {
+    gap: 24vh;
+    padding: 4vh 0 12vh;
+  }
+  .scrolly-step {
+    opacity: 0.92;
+    transform: none;
+  }
+}
+

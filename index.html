@@ -10,14 +10,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./css/styles.css?v=20261230b" />
+  <link rel="stylesheet" href="./css/styles.css?v=20270101a" />
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js" defer></script>
 
-  <script src="./js/data.js?v=20261230b" defer></script>
-  <script src="./js/charts.js?v=20261230b" defer></script>
-  <script src="./js/app.js?v=20261230b" defer></script>
+  <script src="./js/data.js?v=20270101a" defer></script>
+  <script src="./js/charts.js?v=20270101a" defer></script>
+  <script src="./js/app.js?v=20270101a" defer></script>
 </head>
 <body>
   <!-- Barra superior minimalista -->
@@ -92,99 +92,207 @@
       </div>
     </section>
 
-    <!-- CAPÍTULO 1: QUÉ ESTÁ PASANDO -->
+    <!-- CAPÍTULO 1: QUÉ ESTÁ PASANDO (SCROLLYTELLING) -->
     <section id="acto-1" class="act-section">
-      <div class="section-head">
+      <div class="section-head reveal-on-scroll">
         <span class="act-eyebrow mono">01 · EL REBROTE</span>
         <h2 class="section-title">La positividad volvió a niveles de invierno en pleno diciembre</h2>
         <p class="section-desc">
-          Tras el peak invernal de agosto (56,1%), la circulación viral no cedió. Cada punto muestra una semana con informe oficial verificado, sin interpolaciones.
+          Desplázate hacia abajo para recorrer la curva oficial de 2026 paso a paso. A medida que avanzas, los datos del ISP se van revelando en el gráfico.
         </p>
       </div>
 
-      <div class="card chart-card">
-        <div class="card-head">
-          <div>
-            <h3 class="card-title">Evolución anual 2026 (SE 03 – SE 50)</h3>
-            <p class="card-subtitle">Positividad (%) y volumen de virus confirmados</p>
-          </div>
-          <div class="milestone-pills" id="milestone-pills" aria-label="Hitos clave">
-            <button type="button" class="pill-btn active" data-se="all">Todo 2026</button>
-            <button type="button" class="pill-btn" data-se="12">Marzo · Clases</button>
-            <button type="button" class="pill-btn" data-se="24">Junio · Peak DEIS</button>
-            <button type="button" class="pill-btn" data-se="33">Agosto · Peak VRS</button>
-            <button type="button" class="pill-btn" data-se="50">Dic · Rebrote</button>
-          </div>
+      <!-- Scrollytelling 1A: Evolución anual 2026 -->
+      <div class="scrolly-section" data-scrolly="annual">
+        <div class="scrolly-narrative">
+          <article class="scrolly-step is-active" data-step="annual-1" data-se="12" data-max-se="12">
+            <span class="step-kicker mono">PASO 1 · MARZO 2026 (SE 03 – SE 12)</span>
+            <h3 class="step-title">El regreso a clases encendió la primera ola</h3>
+            <p class="step-body">
+              Al inicio del año la positividad viral era baja, pero con el retorno escolar en marzo (<span class="data-hl hl-neutral">SE 12</span>) las detecciones comenzaron a acelerar de forma sostenida, impulsadas por Rinovirus en niños y adolescentes.
+            </p>
+          </article>
+
+          <article class="scrolly-step" data-step="annual-2" data-se="24" data-max-se="24">
+            <span class="step-kicker mono">PASO 2 · JUNIO 2026 (SE 13 – SE 24)</span>
+            <h3 class="step-title">Junio marcó el peak de consultas DEIS</h3>
+            <p class="step-body">
+              Con la llegada del frío, la circulación viral escaló rápidamente hasta <span class="data-hl hl-warn">SE 24</span>, coincidiendo con el máximo anual de atenciones respiratorias de urgencia registradas por el DEIS.
+            </p>
+          </article>
+
+          <article class="scrolly-step" data-step="annual-3" data-se="33" data-max-se="33">
+            <span class="step-kicker mono">PASO 3 · AGOSTO 2026 (SE 25 – SE 33)</span>
+            <h3 class="step-title">El peak invernal alcanzó 56,1% de positividad</h3>
+            <p class="step-body">
+              En agosto (<span class="data-hl hl-vrs">SE 33</span>) el Virus Respiratorio Sincicial (VRS) llevó la positividad global a <span class="data-hl hl-danger">56,1%</span>, el punto más alto del invierno. A diferencia de otros años, la curva no cayó a mínimos después del invierno.
+            </p>
+          </article>
+
+          <article class="scrolly-step" data-step="annual-4" data-se="50" data-max-se="50">
+            <span class="step-kicker mono">PASO 4 · DICIEMBRE 2026 (SE 34 – SE 50)</span>
+            <h3 class="step-title">Diciembre cerró casi igual que el peak invernal</h3>
+            <p class="step-body">
+              En la semana 50 (<span class="data-hl hl-danger">13–19 dic</span>) se confirmaron <span class="data-hl hl-neutral">2.537 virus</span> y la positividad volvió a <span class="data-hl hl-danger">54,7%</span> — apenas 1,4 puntos por debajo del máximo de agosto.
+            </p>
+          </article>
         </div>
 
-        <div class="chart-wrap chart-wrap-lg">
-          <canvas id="chart-annual" aria-label="Serie anual de positividad y virus confirmados"></canvas>
-        </div>
+        <div class="scrolly-graphic">
+          <div class="card chart-card scrolly-card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">Evolución anual 2026 (SE 03 – SE 50)</h3>
+                <p class="card-subtitle">Positividad (%) y volumen de virus confirmados</p>
+              </div>
+              <div class="milestone-pills" id="milestone-pills" aria-label="Hitos clave">
+                <button type="button" class="pill-btn active" data-se="all">Todo 2026</button>
+                <button type="button" class="pill-btn" data-se="12">Marzo · Clases</button>
+                <button type="button" class="pill-btn" data-se="24">Junio · Peak DEIS</button>
+                <button type="button" class="pill-btn" data-se="33">Agosto · Peak VRS</button>
+                <button type="button" class="pill-btn" data-se="50">Dic · Rebrote</button>
+              </div>
+            </div>
 
-        <div id="milestone-detail" class="milestone-banner" role="status" aria-live="polite">
-          <span class="milestone-badge mono">DETALLE</span>
-          <span id="milestone-text">Selecciona un hito o haz clic en una barra para ver el contexto oficial y el enlace al informe ISP.</span>
+            <div class="chart-wrap chart-wrap-lg">
+              <canvas id="chart-annual" aria-label="Serie anual de positividad y virus confirmados"></canvas>
+            </div>
+
+            <div id="milestone-detail" class="milestone-banner" role="status" aria-live="polite">
+              <span class="milestone-badge mono">DETALLE</span>
+              <span id="milestone-text">Desplázate por los pasos o haz clic en una barra para ver el contexto oficial y el enlace al informe ISP.</span>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="card chart-card">
-        <div class="card-head">
-          <div>
-            <h3 class="card-title">En tres semanas, Influenza A tomó el liderazgo y SARS-CoV-2 se triplicó</h3>
-            <p class="card-subtitle">Zoom SE 47 → SE 50 (% semanal por patógeno)</p>
-          </div>
-          <div class="segmented-control" role="group" aria-label="Tipo de gráfico">
-            <button type="button" class="seg-btn active" data-zoom-type="line">Líneas</button>
-            <button type="button" class="seg-btn" data-zoom-type="bar">Barras</button>
-          </div>
+      <!-- Scrollytelling 1B: Zoom SE 47 -> SE 50 -->
+      <div class="scrolly-section" data-scrolly="zoom">
+        <div class="scrolly-narrative">
+          <article class="scrolly-step is-active" data-step="zoom-1" data-viruses="Rinovirus,Parainfluenza">
+            <span class="step-kicker mono">ZOOM · SE 47 → SE 50</span>
+            <h3 class="step-title">Al partir noviembre, Rinovirus aún dominaba</h3>
+            <p class="step-body">
+              Al inicio de este tramo, <span class="data-hl hl-neutral">Rinovirus</span> y <span class="data-hl hl-warn">Parainfluenza</span> explicaban buena parte de la circulación habitual de primavera, mientras los virus de mayor riesgo parecían contenidos.
+            </p>
+          </article>
+
+          <article class="scrolly-step" data-step="zoom-2" data-viruses="Influenza A">
+            <span class="step-kicker mono">EL RELEVO · INFLUENZA A</span>
+            <h3 class="step-title">Influenza A tomó el liderazgo absoluto</h3>
+            <p class="step-body">
+              En solo tres semanas, <span class="data-hl hl-danger">Influenza A</span> escaló hasta representar el <span class="data-hl hl-danger">36,0%</span> de todos los virus detectados (<span class="mono">913</span> casos en SE 50), convirtiéndose en 1 de cada 3 detecciones.
+            </p>
+          </article>
+
+          <article class="scrolly-step" data-step="zoom-3" data-viruses="Influenza A,SARS-CoV-2">
+            <span class="step-kicker mono">EL REPUNTE · SARS-COV-2</span>
+            <h3 class="step-title">SARS-CoV-2 se triplicó en 3 semanas</h3>
+            <p class="step-body">
+              Al mismo tiempo, <span class="data-hl hl-sars">SARS-CoV-2</span> saltó de <span class="mono">7,2%</span> a <span class="data-hl hl-sars">21,6%</span> (<span class="mono">547</span> casos) y pasó al 2° lugar nacional, configurando un doble rebrote junto con Influenza A.
+            </p>
+          </article>
+
+          <article class="scrolly-step" data-step="zoom-4" data-viruses="Influenza A,SARS-CoV-2,Rinovirus,Parainfluenza">
+            <span class="step-kicker mono">PANORAMA COMPLETO</span>
+            <h3 class="step-title">Explora todos los patógenos del cierre de año</h3>
+            <p class="step-body">
+              Puedes activar o desactivar cualquier virus con los botones del panel derecho y alternar entre líneas y barras apiladas para inspeccionar cada semana.
+            </p>
+          </article>
         </div>
 
-        <div id="virus-toggles" class="virus-toggles" role="group" aria-label="Filtrar virus"></div>
+        <div class="scrolly-graphic">
+          <div class="card chart-card scrolly-card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">En tres semanas, Influenza A tomó el liderazgo y SARS-CoV-2 se triplicó</h3>
+                <p class="card-subtitle">Zoom SE 47 → SE 50 (% semanal por patógeno)</p>
+              </div>
+              <div class="segmented-control" role="group" aria-label="Tipo de gráfico">
+                <button type="button" class="seg-btn active" data-zoom-type="line">Líneas</button>
+                <button type="button" class="seg-btn" data-zoom-type="bar">Barras</button>
+              </div>
+            </div>
 
-        <div class="chart-wrap chart-wrap-md">
-          <canvas id="chart-zoom" aria-label="Evolución de virus entre SE 47 y SE 50"></canvas>
-        </div>
+            <div id="virus-toggles" class="virus-toggles" role="group" aria-label="Filtrar virus"></div>
 
-        <div class="micro-note">
-          En SE 48 el informe ISP no desglosa Metapneumovirus por separado (se mantiene vacío sin interpolar).
+            <div class="chart-wrap chart-wrap-md">
+              <canvas id="chart-zoom" aria-label="Evolución de virus entre SE 47 y SE 50"></canvas>
+            </div>
+
+            <div class="micro-note">
+              En SE 48 el informe ISP no desglosa Metapneumovirus por separado (se mantiene vacío sin interpolar).
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- CAPÍTULO 2: POR QUÉ ES ATÍPICO -->
+    <!-- CAPÍTULO 2: POR QUÉ ES ATÍPICO (SCROLLYTELLING) -->
     <section id="acto-2" class="act-section">
-      <div class="section-head">
+      <div class="section-head reveal-on-scroll">
         <span class="act-eyebrow mono">02 · LO ATÍPICO</span>
         <h2 class="section-title">Influenza A y SARS-CoV-2 pesan hoy hasta 4 veces más que su promedio anual</h2>
         <p class="section-desc">
-          Al comparar la última semana (SE 50) contra todo el año, se ve con claridad qué virus impulsan el rebrote y cuáles ya se retiraron.
+          Al comparar la última semana (SE 50) contra todo el año y contra la misma semana de 2025, queda en evidencia cuán inusual es este cierre de año.
         </p>
       </div>
 
-      <div class="card chart-card">
-        <div class="card-head">
-          <div>
-            <h3 class="card-title">SE 50 vs. Acumulado anual (SE 01–50)</h3>
-            <p class="card-subtitle">Porcentaje sobre virus confirmados</p>
-          </div>
-          <div class="segmented-control" role="group" aria-label="Ordenar por">
-            <button type="button" class="seg-btn active" data-gap-sort="gap">Mayor brecha</button>
-            <button type="button" class="seg-btn" data-gap-sort="se50">SE 50</button>
-            <button type="button" class="seg-btn" data-gap-sort="accum">Anual</button>
-          </div>
+      <div class="scrolly-section" data-scrolly="gap">
+        <div class="scrolly-narrative">
+          <article class="scrolly-step is-active" data-step="gap-1" data-gap-sort="gap">
+            <span class="step-kicker mono">BRECHA POSITIVA · SE 50 VS ANUAL</span>
+            <h3 class="step-title">Dos virus explican el sobrecalentamiento</h3>
+            <p class="step-body">
+              Ordenando por mayor brecha, <span class="data-hl hl-danger">Influenza A (+19,6 pp)</span> y <span class="data-hl hl-sars">SARS-CoV-2 (+16,4 pp)</span> superan ampliamente su peso promedio de todo 2026.
+            </p>
+          </article>
+
+          <article class="scrolly-step" data-step="gap-2" data-gap-sort="accum">
+            <span class="step-kicker mono">LOS QUE SE RETIRARON</span>
+            <h3 class="step-title">VRS e Influenza B ya están en mínimos</h3>
+            <p class="step-body">
+              Al ordenar por acumulado anual se aprecia el contraste: <span class="data-hl hl-vrs">VRS (−10,1 pp)</span> fue protagonista del invierno, pero en diciembre prácticamente desapareció del mapa viral.
+            </p>
+          </article>
+
+          <article class="scrolly-step" data-step="gap-3" data-gap-sort="se50">
+            <span class="step-kicker mono">FOTO ACTUAL · SE 50</span>
+            <h3 class="step-title">Así se reparte hoy la circulación semanal</h3>
+            <p class="step-body">
+              En la última semana oficial, <span class="data-hl hl-danger">Influenza A (36,0%)</span> y <span class="data-hl hl-sars">SARS-CoV-2 (21,6%)</span> concentran más de la mitad de todos los virus confirmados en el país.
+            </p>
+          </article>
         </div>
 
-        <div class="chart-wrap chart-wrap-md">
-          <canvas id="chart-gap" aria-label="Comparación SE 50 versus acumulado anual"></canvas>
-        </div>
+        <div class="scrolly-graphic">
+          <div class="card chart-card scrolly-card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">SE 50 vs. Acumulado anual (SE 01–50)</h3>
+                <p class="card-subtitle">Porcentaje sobre virus confirmados</p>
+              </div>
+              <div class="segmented-control" role="group" aria-label="Ordenar por">
+                <button type="button" class="seg-btn active" data-gap-sort="gap">Mayor brecha</button>
+                <button type="button" class="seg-btn" data-gap-sort="se50">SE 50</button>
+                <button type="button" class="seg-btn" data-gap-sort="accum">Anual</button>
+              </div>
+            </div>
 
-        <div class="takeaway-line">
-          <strong>En simple:</strong> <span class="mono" style="color: var(--c-influenza-a);">Influenza A (+19,6 pp)</span> y <span class="mono" style="color: var(--c-sars);">SARS-CoV-2 (+16,4 pp)</span> dominan el cierre del año, mientras <span class="mono" style="color: var(--c-vrs);">VRS (−10,1 pp)</span> e Influenza B ya están en mínimos.
+            <div class="chart-wrap chart-wrap-md">
+              <canvas id="chart-gap" aria-label="Comparación SE 50 versus acumulado anual"></canvas>
+            </div>
+
+            <div class="takeaway-line">
+              <strong>En simple:</strong> <span class="mono" style="color: var(--c-influenza-a);">Influenza A (+19,6 pp)</span> y <span class="mono" style="color: var(--c-sars);">SARS-CoV-2 (+16,4 pp)</span> dominan el cierre del año, mientras <span class="mono" style="color: var(--c-vrs);">VRS (−10,1 pp)</span> e Influenza B ya están en mínimos.
+            </div>
+          </div>
         </div>
       </div>
 
       <!-- Comparación Interanual SE 50: 2025 vs 2026 -->
-      <div class="card chart-card">
+      <div class="card chart-card reveal-on-scroll">
         <div class="card-head">
           <div>
             <h3 class="card-title">Comparación interanual: SE 50 de 2025 vs. SE 50 de 2026</h3>
@@ -238,9 +346,9 @@
       </div>
     </section>
 
-    <!-- CAPÍTULO 3: A QUIÉN GOLPEA Y POR QUÉ -->
+    <!-- CAPÍTULO 3: A QUIÉN GOLPEA Y POR QUÉ (SCROLLYTELLING) -->
     <section id="acto-3" class="act-section">
-      <div class="section-head">
+      <div class="section-head reveal-on-scroll">
         <span class="act-eyebrow mono">03 · EL RIESGO</span>
         <h2 class="section-title">La protección funcionó en lactantes, pero dejó una brecha en mayores de 60</h2>
         <p class="section-desc">
@@ -248,61 +356,86 @@
         </p>
       </div>
 
-      <div class="two-col-grid">
-        <div class="card chart-card">
-          <div class="card-head">
-            <div>
-              <h3 class="card-title">Cobertura 2026 vs. Meta Minsal (85%)</h3>
-              <p class="card-subtitle">Corte agosto 2026 (~8,2M dosis Influenza)</p>
-            </div>
-          </div>
-          <div class="chart-wrap chart-wrap-sm">
-            <canvas id="chart-vaccine" aria-label="Cobertura vacunal 2026"></canvas>
-          </div>
-        </div>
-
-        <div class="stack-col">
-          <article class="card impact-card">
-            <div class="impact-kicker mono">IMPACTO CENTINELA MINSAL</div>
-            <div class="impact-metrics">
-              <div class="impact-stat">
-                <div class="stat-num mono danger-text">70%</div>
-                <div class="stat-desc">de fallecidos por influenza <strong>no estaban vacunados</strong></div>
-              </div>
-              <div class="impact-stat">
-                <div class="stat-num mono warn-text">53%</div>
-                <div class="stat-desc">de hospitalizados <strong>sin vacuna</strong></div>
-              </div>
-            </div>
-            <p class="impact-note">
-              En SE 48–50, los <strong>mayores de 65 años</strong> concentran la mayor frecuencia de Influenza A y el <strong class="mono">30,6%</strong> de todas las muestras analizadas.
+      <div class="scrolly-section" data-scrolly="vaccine">
+        <div class="scrolly-narrative">
+          <article class="scrolly-step is-active" data-step="vac-1" data-vac-focus="nirsevimab">
+            <span class="step-kicker mono">ÉXITO PREVENTIVO · LACTANTES</span>
+            <h3 class="step-title">Nirsevimab superó con holgura la meta del 85%</h3>
+            <p class="step-body">
+              La inmunización contra VRS en lactantes alcanzó <span class="data-hl hl-vrs">97,4%</span> de cobertura, conteniendo las hospitalizaciones graves en menores de 1 año durante el peak invernal.
             </p>
           </article>
 
-          <article class="card eno-card">
-            <div class="eno-header">
-              <span class="eno-badge mono">VIGILANCIA APARTE · ENO</span>
-              <span class="eno-tag">No sumable a virus ISP</span>
-            </div>
-            <h3 class="card-title">Coqueluche (<em>Bordetella pertussis</em>)</h3>
-            <div class="eno-grid">
-              <div class="eno-stat">
-                <span class="eno-label">2025</span>
-                <span class="eno-val mono">3.387</span>
-                <span class="eno-sub">6 defunciones</span>
-              </div>
-              <div class="eno-stat">
-                <span class="eno-label">2026 (SE 1–10)</span>
-                <span class="eno-val mono">1.063</span>
-                <span class="eno-sub">1 defunción</span>
-              </div>
-              <div class="eno-stat">
-                <span class="eno-label">Tasa &lt;1 año</span>
-                <span class="eno-val mono danger-text">69,8</span>
-                <span class="eno-sub">por 100 mil</span>
-              </div>
-            </div>
+          <article class="scrolly-step" data-step="vac-2" data-vac-focus="mayores">
+            <span class="step-kicker mono">LA BRECHA · MAYORES DE 60 AÑOS</span>
+            <h3 class="step-title">Solo 62,2% de adultos mayores se vacunó contra Influenza</h3>
+            <p class="step-body">
+              Aunque se aplicaron ~8,2 millones de dosis, el grupo de <span class="data-hl hl-danger">mayores de 60 años (62,2%)</span> quedó 22,8 puntos bajo la meta Minsal de <span class="mono">85%</span>. Hoy los mayores de 65 concentran el <span class="data-hl hl-danger">30,6%</span> de las muestras analizadas.
+            </p>
           </article>
+
+          <article class="scrolly-step" data-step="vac-3" data-vac-focus="all">
+            <span class="step-kicker mono">IMPACTO CENTINELA MINSAL</span>
+            <h3 class="step-title">7 de cada 10 fallecidos no estaban vacunados</h3>
+            <p class="step-body">
+              La vigilancia centinela confirma el peso de esa brecha: <span class="data-hl hl-danger">70%</span> de los fallecidos y <span class="data-hl hl-warn">53%</span> de los hospitalizados por influenza no contaban con su vacuna al día.
+            </p>
+          </article>
+        </div>
+
+        <div class="scrolly-graphic">
+          <div class="card chart-card scrolly-card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">Cobertura 2026 vs. Meta Minsal (85%)</h3>
+                <p class="card-subtitle">Corte agosto 2026 (~8,2M dosis Influenza)</p>
+              </div>
+            </div>
+            <div class="chart-wrap chart-wrap-sm">
+              <canvas id="chart-vaccine" aria-label="Cobertura vacunal 2026"></canvas>
+            </div>
+          </div>
+
+          <div class="two-col-grid scrolly-subcards">
+            <article class="card impact-card">
+              <div class="impact-kicker mono">IMPACTO CENTINELA MINSAL</div>
+              <div class="impact-metrics">
+                <div class="impact-stat">
+                  <div class="stat-num mono danger-text">70%</div>
+                  <div class="stat-desc">de fallecidos por influenza <strong>no estaban vacunados</strong></div>
+                </div>
+                <div class="impact-stat">
+                  <div class="stat-num mono warn-text">53%</div>
+                  <div class="stat-desc">de hospitalizados <strong>sin vacuna</strong></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="card eno-card">
+              <div class="eno-header">
+                <span class="eno-badge mono">VIGILANCIA APARTE · ENO</span>
+                <span class="eno-tag">No sumable a virus ISP</span>
+              </div>
+              <h3 class="card-title">Coqueluche (<em>Bordetella pertussis</em>)</h3>
+              <div class="eno-grid">
+                <div class="eno-stat">
+                  <span class="eno-label">2025</span>
+                  <span class="eno-val mono">3.387</span>
+                  <span class="eno-sub">6 defunciones</span>
+                </div>
+                <div class="eno-stat">
+                  <span class="eno-label">2026 (SE 1–10)</span>
+                  <span class="eno-val mono">1.063</span>
+                  <span class="eno-sub">1 defunción</span>
+                </div>
+                <div class="eno-stat">
+                  <span class="eno-label">Tasa &lt;1 año</span>
+                  <span class="eno-val mono danger-text">69,8</span>
+                  <span class="eno-sub">por 100 mil</span>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
